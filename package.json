@@ -1,0 +1,17 @@
+{
+  "name": "jagberg-profile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Profile README and its endorsements generator",
+  "scripts": {
+    "endorsements": "node scrape.js",
+    "test": "node scrape.js --self-check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@octokit/rest": "^21.0.2"
+  }
+}
