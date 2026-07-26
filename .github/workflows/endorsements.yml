@@ -1,0 +1,38 @@
+name: Endorsements
+
+# Manual-only for now. The README section is deliberately held back until enough
+# endorsements exist, and scrape.js is a no-op while the markers are absent.
+# Uncomment the schedule once the section is published.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '0 */6 * * *'
+
+# The built-in GITHUB_TOKEN is enough to commit to this repo - no PAT needed.
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: endorsements
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm install --no-audit --no-fund
+
+      - name: Self-check
+        run: npm test
+
+      - name: Refresh endorsements
+        run: npm run endorsements
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
